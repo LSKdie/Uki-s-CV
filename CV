@@ -1,0 +1,553 @@
+// app/page.tsx
+'use client';
+
+import { useState } from 'react';
+import Hero from '@/components/Hero';
+import Timeline from '@/components/Timeline';
+import Skills from '@/components/Skills';
+import Projects from '@/components/Projects';
+import Blog from '@/components/Blog';
+import Contact from '@/components/Contact';
+import Navigation from '@/components/Navigation';
+
+export default function Home() {
+  const [activeSection, setActiveSection] = useState('hero');
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
+      
+      <main className="pt-20">
+        {activeSection === 'hero' && <Hero setActiveSection={setActiveSection} />}
+        {activeSection === 'timeline' && <Timeline />}
+        {activeSection === 'skills' && <Skills />}
+        {activeSection === 'projects' && <Projects />}
+        {activeSection === 'blog' && <Blog />}
+        {activeSection === 'contact' && <Contact />}
+      </main>
+    </div>
+  );
+}
+// components/Projects.tsx
+'use client';
+
+import { useState } from 'react';
+
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  modules?: string[];
+  highlights: string[];
+  metrics?: { label: string; value: string }[];
+  imageUrl?: string;
+}
+
+export default function Projects() {
+  const [expandedId, setExpandedId] = useState<string | null>('ampcon');
+
+  const projects: Project[] = [
+    {
+      id: 'ampcon',
+      title: 'AmpCon-Campus v3.0',
+      subtitle: '用户友好型网络管理软件重构',
+      description: '通过用户调研与场景分析，推出更直观、易用的网络管理软件。聚焦操作路径、交互逻辑与配置流程优化。',
+      modules: [
+        '📊 网络管理模块 - 直观的网络拓扑展示与管理',
+        '⚙️ 设备配置模块 - 简化的配置流程与向导',
+        '📈 数据分析模块 - 实时性能监控与趋势分析',
+        '🔐 安全管理模块 - 权限控制与审计日志',
+      ],
+      highlights: [
+        '操作路径优化，用户操作步骤减少40%',
+        '交互逻辑重设，用户学习成本降低50%',
+        '配置流程简化，平均配置时间从2小时降至30分钟',
+        '显著提升平台使用效率与用户满意度',
+      ],
+      metrics: [
+        { label: '用户满意度', value: '↑ 45%' },
+        { label: '操作效率', value: '↑ 40%' },
+        { label: '学习成本', value: '↓ 50%' },
+        { label: '配置时间', value: '↓ 75%' },
+      ],
+    },
+    {
+      id: 'avoip-exchange',
+      title: '兼容音视频网络和有限空间利用的交换机',
+      subtitle: '半宽交换机市场洞察与产品规划',
+      description: '深入研究AVoIP市场，规划半宽交换机产品线，覆盖AV over IP网络和云机房设备托管两大场景。',
+      modules: [
+        '🎬 AV over IP网络方案 - 支持SDVoE、Dante、SMPTE ST 2110协议',
+        '☁️ 云机房托管方案 - 高灵活性、高密度、低成本',
+        '🔧 硬件设计 - 半宽尺寸、跨节点电源冗余、100G光口',
+        '💻 软件特性 - IGMP优化、PTP同步、Pro AV Profiles',
+      ],
+      highlights: [
+        '市场规模分析：2023年AVoIP市场32.32亿元，预计2030年59.76亿元',
+        '云机房市场：2023年78亿美元，CAGR 14.2%，2028年150亿美元',
+        '客户洞察：欧洲占比55%，北美27%，主要客户为公共事业、信息技术、通信基础设施类',
+        '竞品分析：对标Netgear、Unifi、Nvidia，确定差异化竞争优势',
+        '产品规划：引入3款新品（1款核心+2款接入），构建完整产品线',
+      ],
+      metrics: [
+        { label: '市场CAGR', value: '7-14%' },
+        { label: '欧洲占比', value: '55%' },
+        { label: '新品引入', value: '3款' },
+        { label: '销售额增长', value: 'CAGR 78%' },
+      ],
+    },
+    {
+      id: 'sdvoe-alliance',
+      title: '主导加入SDVoE联盟',
+      subtitle: '推动公司音视频产业链地位提升',
+      description: '推动公司正式加入SDVoE联盟，获得官方认证、生态支持与品牌背书，构建基于SDVoE协议的产品线。',
+      modules: [
+        '🌐 生态协同 - 与行业领先厂商实现互操作性测试与联动',
+        '🛠️ 产品自研 - 获取SDK/API，快速适配SDVoE协议特性',
+        '📢 品牌背书 - 联盟成员身份，提升市场认可度',
+        '📚 培训资源 - 获取SDVoE Academy全面培训与教育资源',
+      ],
+      highlights: [
+        '解决方案协同：与SDVoE生态无缝集成，支持演播室、会议室、制作室等场景',
+        '研发效率提升：借助官方工具与规范，加速SDVoE功能适配与测试',
+        '品牌曝光：在全球展会、行业白皮书、联合营销中展示联盟身份',
+        '市场机遇：帮助新产品S5460C-14C进入高端AVoIP市场',
+        '销量预测：2025全年有望突破850k-900k，长期年均增长20-30%',
+      ],
+      metrics: [
+        { label: '年度会费', value: '$6,000' },
+        { label: '销售额预测', value: '850k-900k' },
+        { label: '长期增速', value: '20-30%' },
+        { label: '市场规模', value: '持续扩张' },
+      ],
+    },
+    {
+      id: 'avoip',
+      title: 'AVoIP交换机市场洞察',
+      subtitle: '音视频网络产品线构建',
+      description: '主导音视频网络（AVoIP）市场洞察，研究主流厂商技术方案与行业趋势，成功引入多款产品。',
+      highlights: [
+        '深入研究AVoIP市场，掌握主流厂商技术方案',
+        '引入3款AVoIP交换机（核心1款、接入两款）',
+        '组成2款解决方案（AVoIP音视频场景、云机房设备托管场景）',
+        '推动公司正式加入SDVoE联盟',
+        '构建基于SDVoE协议的音视频交换机产品线',
+      ],
+      metrics: [
+        { label: '引入产品', value: '3款' },
+        { label: '解决方案', value: '2款' },
+        { label: '联盟加入', value: 'SDVoE' },
+        { label: '市场覆盖', value: '扩展中' },
+      ],
+    },
+    {
+      id: 'pets',
+      title: '华数爱宠ZOO',
+      subtitle: '线上线下融合宠物电商平台',
+      description: '线上B2C与线下O2O结合的宠物电商平台，涵盖商品销售与服务预约。',
+      highlights: [
+        '竞品分析：深入研究宠物电商竞品，发现优势与不足',
+        '产品规划：规划线上线下融合平台，预计首年销售额57万元',
+        '原型设计：优化购物流程，减少用户操作步骤',
+        '项目管理：进度偏差控制在5%以内',
+        '推广策略：合作推广覆盖杭州10.2%的宠物爱好者',
+      ],
+      metrics: [
+        { label: '转化率', value: '31.9%' },
+        { label: '首年销售额', value: '57万' },
+        { label: '市场覆盖', value: '10.2%' },
+        { label: '进度偏差', value: '<5%' },
+      ],
+    },
+    {
+      id: 'xiaohongshu',
+      title: '小红书直播间抽奖功能',
+      subtitle: '用户运营与互动优化',
+      description: '提升小红书直播电商初期用户停留时长与互动指标，提高GMV。',
+      highlights: [
+        '需求分析：分析直播间与竞品数据、用户调研结果',
+        '产品设计：设计电商直播间互动工具，运用AI技术优化',
+        '黑灰产治理：设计完善逻辑规则与商家治理机制',
+        '项目管理：高效协调团队，进度偏差<5%',
+        '数据分析：评估用户参与度、购买转化率、留存率',
+      ],
+      metrics: [
+        { label: '观看时长', value: '↑ 32%' },
+        { label: '互动提升', value: '↑ 26%' },
+        { label: 'GMV提升', value: '↑ 19%' },
+        { label: '进度偏差', value: '<5%' },
+      ],
+    },
+  ];
+
+  const typeColors: Record<string, string> = {
+    ampcon: 'border-blue-500 bg-blue-500/10',
+    'avoip-exchange': 'border-purple-500 bg-purple-500/10',
+    'sdvoe-alliance': 'border-green-500 bg-green-500/10',
+    avoip: 'border-cyan-500 bg-cyan-500/10',
+    pets: 'border-pink-500 bg-pink-500/10',
+    xiaohongshu: 'border-orange-500 bg-orange-500/10',
+  };
+
+  return (
+    <section className="min-h-screen py-20 px-4">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          深度项目展示
+        </h2>
+        <p className="text-center text-slate-400 mb-16">点击项目卡片查看详细信息</p>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              className={`rounded-lg border-2 transition-all cursor-pointer ${
+                expandedId === project.id
+                  ? 'md:col-span-2 border-blue-500 bg-blue-500/10'
+                  : typeColors[project.id] || 'border-slate-700 bg-slate-800/50 hover:border-blue-400'
+              }`}
+              onClick={() => setExpandedId(expandedId === project.id ? null : project.id)}
+            >
+              <div className="p-6">
+                {/* Header */}
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h3 className="text-2xl font-bold text-white mb-1">{project.title}</h3>
+                    <p className="text-sm text-slate-300">{project.subtitle}</p>
+                  </div>
+                  <span className="text-2xl text-slate-400">
+                    {expandedId === project.id ? '−' : '+'}
+                  </span>
+                </div>
+
+                {/* Description */}
+                <p className="text-slate-300 mb-4 text-sm">{project.description}</p>
+
+                {/* Metrics Preview */}
+                {project.metrics && !expandedId && (
+                  <div className="grid grid-cols-2 gap-2 mb-4">
+                    {project.metrics.slice(0, 2).map((metric, idx) => (
+                      <div key={idx} className="bg-slate-700/50 rounded px-3 py-2">
+                        <p className="text-xs text-slate-400">{metric.label}</p>
+                        <p className="text-sm font-bold text-blue-400">{metric.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Expanded Content */}
+                {expandedId === project.id && (
+                  <div className="mt-6 pt-6 border-t border-slate-600 space-y-6">
+                    {/* Modules */}
+                    {project.modules && (
+                      <div>
+                        <h4 className="font-semibold text-slate-200 mb-3">核心模块</h4>
+                        <div className="space-y-2">
+                          {project.modules.map((module, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-start gap-2 bg-slate-700/30 rounded px-3 py-2"
+                            >
+                              <span className="text-blue-400 mt-1">▸</span>
+                              <span className="text-slate-300 text-sm">{module}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Highlights */}
+                    <div>
+                      <h4 className="font-semibold text-slate-200 mb-3">核心成就</h4>
+                      <ul className="space-y-2">
+                        {project.highlights.map((highlight, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-slate-300 text-sm">
+                            <span className="text-blue-400 mt-1">✓</span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Metrics Grid */}
+                    {project.metrics && (
+                      <div>
+                        <h4 className="font-semibold text-slate-200 mb-3">关键指标</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          {project.metrics.map((metric, idx) => (
+                            <div
+                              key={idx}
+                              className="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 rounded-lg p-3"
+                            >
+                              <p className="text-xs text-slate-400 mb-1">{metric.label}</p>
+                              <p className="text-lg font-bold text-blue-400">{metric.value}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Project Summary Section */}
+        <div className="mt-16 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 rounded-lg p-8">
+          <h3 className="text-2xl font-bold text-blue-400 mb-6">项目总结</h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 className="font-semibold text-slate-200 mb-3">📱 软件产品</h4>
+              <ul className="space-y-2 text-slate-300 text-sm">
+                <li>✓ AmpCon-Campus v3.0 - 用户友好型网络管理平台</li>
+                <li>✓ 小红书直播抽奖功能 - 电商互动工具</li>
+                <li>✓ 华数爱宠ZOO - O2O宠物电商平台</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-200 mb-3">🔧 硬件产品</h4>
+              <ul className="space-y-2 text-slate-300 text-sm">
+                <li>✓ AVoIP交换机产品线 - 3款新品引入</li>
+                <li>✓ 半宽交换机方案 - 空间利用优化</li>
+                <li>✓ SDVoE联盟认证 - 生态生态互操作性</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+// components/Timeline.tsx
+'use client';
+
+import { useState } from 'react';
+
+interface TimelineItem {
+  id: string;
+  year: string;
+  title: string;
+  role: string;
+  description: string;
+  achievements: string[];
+  type: 'internship' | 'project' | 'award' | 'work';
+}
+
+export default function Timeline() {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const timelineItems: TimelineItem[] = [
+    {
+      id: '2025-01',
+      year: '2025年1月至今',
+      title: 'AVoIP交换机市场洞察与产品引入',
+      role: '产品经理 @ 飞速创新技术股份有限公司',
+      description: '主导音视频网络市场洞察，研究主流厂商方案，引入3款AVoIP交换机，推动公司加入SDVoE联盟',
+      achievements: [
+        '引入3款AVoIP交换机（核心1款、接入两款）',
+        '组成2款解决方案（AVoIP音视频场景、云机房设备托管场景）',
+        '推动公司正式加入SDVoE联盟',
+        '构建基于SDVoE协议的音视频交换机产品线',
+      ],
+      type: 'work',
+    },
+    {
+      id: '2025-01-2',
+      year: '2025年1月至今',
+      title: '兼容音视频网络和有限空间利用的交换机',
+      role: '产品经理 @ 飞速创新技术股份有限公司',
+      description: '深入研究AVoIP和云机房市场，规划半宽交换机产品线，覆盖两大细分场景',
+      achievements: [
+        '完成AVoIP市场分析：2023年32.32亿元，预计2030年59.76亿元',
+        '完成云机房市场分析：2023年78亿美元，CAGR 14.2%',
+        '客户洞察：欧洲占比55%，北美27%，主要为公共事业和信息技术类客户',
+        '竞品深度分析：对标Netgear、Unifi、Nvidia，确定差异化策略',
+        '产品规划：引入3款新品（S5460C-14C核心+两款接入交换机）',
+      ],
+      type: 'work',
+    },
+    {
+      id: '2025-01-3',
+      year: '2025年1月至今',
+      title: '主导加入SDVoE联盟',
+      role: '产品经理 @ 飞速创新技术股份有限公司',
+      description: '推动公司以普通会员身份加入SDVoE联盟，获得官方认证与生态支持',
+      achievements: [
+        '成为SDVoE联盟普通会员，年度会费$6,000',
+        '获取SDVoE Controller官方API与SDK',
+        '参与生态互操作性测试与联动',
+        '获得品牌背书与展会宣传机会',
+        '销售额预测：2025全年850k-900k，长期年均增长20-30%',
+      ],
+      type: 'work',
+    },
+    {
+      id: '2025-01-4',
+      year: '2025年1月至今',
+      title: 'AmpCon-Campus v3.0软件优化',
+      role: '产品经理 @ 飞速创新技术股份有限公司',
+      description: '推出更直观、易用的网络管理软件，优化操作路径、交互逻辑与配置流程',
+      achievements: [
+        '操作路径优化，用户操作步骤减少40%',
+        '交互逻辑重设，用户学习成本降低50%',
+        '配置流程简化，平均配置时间从2小时降至30分钟',
+        '显著提升平台使用效率与用户满意度',
+        '用户满意度提升45%',
+      ],
+      type: 'work',
+    },
+    {
+      id: '2024-06',
+      year: '2024年6月',
+      title: '大学生英语竞赛国家级一等奖',
+      role: '个人成就',
+      description: '在国家级英语竞赛中荣获一等奖，展示了扎实的英语能力',
+      achievements: [
+        '国家级英语竞赛一等奖',
+        'CET-6 (578分)',
+        '具备流畅的英文技术文档阅读和撰写能力',
+      ],
+      type: 'award',
+    },
+    {
+      id: '2024-01',
+      year: '2024年1月-6月',
+      title: 'AI驱动的奇幻冒险游戏',
+      role: '项目经理 / 产品策划',
+      description: '利用AI为奇幻冒险游戏打造内容与对话系统',
+      achievements: [
+        '训练AI大模型，交互性提升42%',
+        '利用AI创作游戏剧情超50分支',
+        '优化文案，吸引力提升33%',
+        '玩家留存提高，停留时长延长25%',
+      ],
+      type: 'project',
+    },
+    {
+      id: '2023-06',
+      year: '2023年6月-10月',
+      title: '小红书-直播间抽奖功能',
+      role: '用户运营 @ 小红书',
+      description: '提升小红书直播电商初期用户停留时长与互动指标',
+      achievements: [
+        '观看时长提升32%',
+        '互动提升26%',
+        'GMV提升19%（环比）',
+        '进度偏差控制<5%',
+        '高效协调团队确保按时交付',
+      ],
+      type: 'internship',
+    },
+    {
+      id: '2023-01',
+      year: '2023年（大三）',
+      title: '华数爱宠ZOO宠物电商平台',
+      role: '产品经理',
+      description: '线上B2C与线下O2O结合的宠物电商平台',
+      achievements: [
+        '预计首年实现销售额57万元',
+        '用户转化率提升至31.9%',
+        '合作推广覆盖杭州10.2%的宠物爱好者',
+        '项目进度偏差控制在5%以内',
+      ],
+      type: 'project',
+    },
+  ];
+
+  const typeColors = {
+    work: 'border-blue-500 bg-blue-500/10',
+    internship: 'border-cyan-500 bg-cyan-500/10',
+    project: 'border-purple-500 bg-purple-500/10',
+    award: 'border-yellow-500 bg-yellow-500/10',
+  };
+
+  const typeIcons = {
+    work: '💼',
+    internship: '🏢',
+    project: '🚀',
+    award: '🏆',
+  };
+
+  return (
+    <section className="min-h-screen py-20 px-4">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          个人经历时间轴
+        </h2>
+
+        <div className="space-y-6">
+          {timelineItems.map((item, idx) => (
+            <div key={item.id} className="flex gap-4 md:gap-8">
+              {/* Timeline Line */}
+              <div className="flex flex-col items-center">
+                <div className={`w-12 h-12 rounded-full border-2 flex items-center justify-center text-xl ${typeColors[item.type]}`}>
+                  {typeIcons[item.type]}
+                </div>
+                {idx < timelineItems.length - 1 && (
+                  <div className="w-1 h-24 bg-gradient-to-b from-slate-600 to-slate-700 mt-2"></div>
+                )}
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 pb-8">
+                <div
+                  className={`border-2 rounded-lg p-6 cursor-pointer transition hover:shadow-lg ${typeColors[item.type]}`}
+                  onClick={() => setExpandedId(expandedId === item.id ? null : item.id)}
+                >
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <p className="text-sm text-slate-400">{item.year}</p>
+                      <h3 className="text-xl font-bold text-white mt-1">{item.title}</h3>
+                      <p className="text-slate-300">{item.role}</p>
+                    </div>
+                    <span className="text-2xl">{expandedId === item.id ? '−' : '+'}</span>
+                  </div>
+
+                  <p className="text-slate-300 mb-4">{item.description}</p>
+
+                  {expandedId === item.id && (
+                    <div className="mt-4 pt-4 border-t border-slate-600">
+                      <h4 className="font-semibold text-slate-200 mb-3">核心成就：</h4>
+                      <ul className="space-y-2">
+                        {item.achievements.map((achievement, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-slate-300">
+                            <span className="text-blue-400 mt-1">▸</span>
+                            <span>{achievement}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+// components/Contact.tsx
+'use client';
+
+export default function Contact() {
+  const contactInfo = {
+    email: '1471682301@qq.com',
+    phone: '13377807303',
+    location: '中国',
+  };
+
+  return (
+    <section className="min-h-screen py-20 px-4 flex items-center">
+      <div className="max-w-4xl w-full mx-auto">
+        <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          联系我
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          {/* Email */}
+          <div className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-8 hover:border-blue-500 transition text-center">
+            <div className="text-4xl mb-4">📧</div>
+            <h3 className="text-xl font-bold text-blue-400
